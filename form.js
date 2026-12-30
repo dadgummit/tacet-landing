@@ -8,6 +8,17 @@
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
 
+  // Floating request button: shown unless another request button, the form or the footer is on screen.
+  var floating = document.querySelector('.float-cta');
+  if (floating && 'IntersectionObserver' in window) {
+    var inView = new Set();
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { inView[entry.isIntersecting ? 'add' : 'delete'](entry.target); });
+      floating.classList.toggle('on', inView.size === 0);
+    });
+    document.querySelectorAll('main .btn[href="#request"], #request, footer').forEach(function (el) { watcher.observe(el); });
+  }
+
   var form = document.getElementById('seat-form');
   var button = form.querySelector('button[type="submit"]');
   var formError = document.getElementById('form-error');
