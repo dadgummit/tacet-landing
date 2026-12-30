@@ -394,14 +394,19 @@ html{scroll-padding-bottom:104px}
 @media(hover:hover){.home:hover .mark{fill:var(--kiln)}}
 
 /* ==== touch: cotton paper, stone and a pressed mark, from the brand presentation. Felt more than seen. ==== */
-:root{--paper-grain:url(assets/texture-paper.jpg) 0 0/560px auto;--stone-grain:url(assets/texture-stone.jpg) 0 0/240px auto}
-main,#hosts,#faq,#expect,.prices>div{background:linear-gradient(var(--veil),var(--veil)),var(--paper-grain) var(--ground);background-blend-mode:normal,hard-light;--veil:color-mix(in srgb,var(--ground) 76%,transparent)}
+:root{--paper-grain:url(assets/texture-paper.jpg) 0 0/440px auto;--stone-grain:url(assets/texture-stone.jpg) 0 0/220px auto}
+main,#hosts,#faq,#expect,.prices>div{background:linear-gradient(var(--veil),var(--veil)),var(--paper-grain) var(--ground);background-blend-mode:normal,hard-light;--veil:color-mix(in srgb,var(--ground) 82%,transparent)}
 main{--ground:var(--limewash)}
 #hosts,#faq{--ground:var(--limewash-muted)}#expect{--ground:var(--mist)}.prices>div{--ground:var(--paper)}
-.basalt,#plan,footer{background:linear-gradient(var(--veil),var(--veil)),var(--stone-grain) var(--ground);background-blend-mode:normal,hard-light;--veil:color-mix(in srgb,var(--ground) 84%,transparent)}
+.basalt,#plan,footer{background:linear-gradient(var(--veil),var(--veil)),var(--stone-grain) var(--ground);background-blend-mode:normal,hard-light;--veil:color-mix(in srgb,var(--ground) 82%,transparent)}
 .basalt{--ground:var(--basalt)}
 #plan{--ground:var(--kiln)}
 .prices>div{box-shadow:0 1px 0 rgb(255 255 255/.8) inset,0 1px 2px rgb(51 53 47/.09)}
 /* pressed into the cover, like the journal */
 #request::after{background-image:url(assets/mark-pressed.svg);opacity:.6;right:-110px;bottom:-50px;width:400px}
 footer{--ground:var(--basalt-deep)}
+
+/* the mountains meet the ocean, in the picture as in the title */
+.place-photo{width:100%;height:auto;object-fit:cover;object-position:50% 66%;border-radius:var(--radius)}
+@media(max-width:767px){.place-photo{aspect-ratio:4/5}}
+@media(min-width:768px){#place .place-photo{grid-area:3/1/4/2;width:calc(100% - var(--edge));max-width:none;margin-left:var(--edge);aspect-ratio:auto;height:clamp(480px,48vw,640px);border-radius:0 var(--radius) var(--radius) 0}}
