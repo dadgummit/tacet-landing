@@ -417,9 +417,10 @@ h2 em{color:var(--kiln)}
 .basalt h2 em{color:#CB7350} /* the same rust, lifted so it reads on the dark ground */
 #plan h2 em{color:inherit} /* already on kiln */
 
-/* the dates lead the facts, a size up and in kiln */
-.facts .when{padding:20px 0 24px;border-top-color:var(--kiln)}
-.facts .when dt{margin-bottom:10px}
-.facts .when dd{color:var(--kiln);font-size:clamp(26px,2.4vw,32px);line-height:1.25;letter-spacing:-.01em}
-.facts .when span{display:inline-block;white-space:nowrap}
-@media(min-width:768px) and (max-width:999px){.facts .when dd{font-size:23px}}
+/* dates, place and availability: one style, matched to the paragraph beside them */
+.facts div{padding:22px 0 24px}
+.facts div:last-child{border-bottom:1px solid var(--line-strong)}
+.facts dt{color:var(--kiln);margin-bottom:10px}
+.facts dd{font-size:21px;line-height:30px;text-wrap:balance}
+.facts span{display:inline-block;white-space:nowrap}
+@media(min-width:768px) and (max-width:999px){.facts dd{font-size:18px;line-height:27px}}
