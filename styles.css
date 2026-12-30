@@ -239,15 +239,12 @@ tbody tr:last-child .us{border-radius:0 0 var(--radius) var(--radius);border-bot
 .prices{gap:16px}
 .prices>div{background:var(--paper);border-top:0;border-radius:var(--radius);padding:28px}
 
-/* the stones, large and barely there, behind the invitation */
+/* the invitation */
 #request{position:relative;overflow:hidden;isolation:isolate}
-#request::after{content:"";position:absolute;z-index:-1;right:-140px;bottom:-60px;width:620px;aspect-ratio:65/48;background:url(assets/mark-lichen.svg) center/contain no-repeat;opacity:.055}
 
-/* edited back: the mark clears the form, price labels hold one line */
-#request::after{right:-190px;bottom:-90px;width:440px}
+/* price labels hold one line */
 .prices>div{padding:28px 24px}
 .prices h3{letter-spacing:1.2px}
-@media(max-width:1023px){#request::after{display:none}}
 .slot,.slot .tbd,.slot-note{color:#55564F}
 .basalt .slot,.basalt .slot .tbd,.basalt .slot-note{color:#B4BAAB}
 
@@ -390,8 +387,10 @@ html{scroll-padding-bottom:104px}
 @media(hover:hover){.home:hover .mark{fill:var(--kiln)}}
 
 .prices>div{box-shadow:0 1px 0 rgb(255 255 255/.8) inset,0 1px 2px rgb(51 53 47/.09)}
-/* pressed into the cover, like the journal */
-#request::after{background-image:url(assets/mark-pressed.svg);opacity:.6;right:-110px;bottom:-50px;width:400px}
+/* a small blind deboss in the margin beside the form, like the journal cover */
+@media(min-width:1200px){
+#request::after{content:"";position:absolute;z-index:-1;--in:max(var(--margin),calc((100vw - var(--wide))/2));right:var(--in);bottom:var(--section);width:min(176px,calc(50vw - 360px - var(--in) - 40px));aspect-ratio:216/164;background:url(assets/mark-pressed.svg) center/contain no-repeat}
+}
 
 /* the mountains meet the ocean, in the picture as in the title */
 .place-photo{width:100%;height:auto;object-fit:cover;object-position:50% 66%;border-radius:var(--radius)}
